@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+backend/data/store.json
+backend/data/store.json.tmp
+*.log
+npm-debug.log*
+.DS_Store
+.vite/
+coverage/

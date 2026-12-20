@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-[#f7fafc] font-sans text-navy-900 antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-navy-950;
+  }
+
+  ::selection {
+    @apply bg-ice-200 text-navy-950;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .animate-float-slow,
+    .animate-pulse-ring {
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white;
+  }
+
+  .bg-grid-soft {
+    background-image: linear-gradient(to right, rgba(15, 32, 54, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 32, 54, 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .bg-grid-light {
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden rounded-lg bg-slate-200/70;
+    background-image: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0,
+      rgba(255, 255, 255, 0.6) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Leaflet overrides & custom shelter markers                          */
+/* ------------------------------------------------------------------ */
+
+.leaflet-container {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  background: #e6f0f8;
+  z-index: 0;
+}
+
+.leaflet-bar {
+  border: none !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 12px 28px -14px rgba(9, 22, 38, 0.45) !important;
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  color: #0f2036 !important;
+  border-bottom-color: #e2e8f0 !important;
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  box-shadow: 0 24px 56px -22px rgba(9, 22, 38, 0.45);
+  padding: 2px;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #0f2036;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: #64748b;
+  top: 8px;
+  right: 8px;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.85) !important;
+  font-size: 10px;
+  border-top-left-radius: 8px;
+  color: #475569;
+}
+
+.leaflet-control-attribution a {
+  color: #1d4ed8;
+}
+
+.ta-pin {
+  position: relative;
+  width: 36px;
+  height: 44px;
+  color: #0891b2;
+  filter: drop-shadow(0 8px 10px rgba(9, 22, 38, 0.35));
+  transform-origin: bottom center;
+  transition: transform 0.18s ease, color 0.18s ease, filter 0.18s ease;
+}
+
+.ta-pin.full {
+  color: #94a3b8;
+}
+
+.ta-pin.selected {
+  color: #1d4ed8;
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 10px rgba(37, 99, 235, 0.55)) drop-shadow(0 8px 10px rgba(9, 22, 38, 0.35));
+}
+
+.ta-pin-icon {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.ta-popup-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: #091626;
+  margin-bottom: 2px;
+  padding-right: 14px;
+}
+
+.ta-popup-meta {
+  color: #475569;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.ta-popup-beds {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.ta-popup-beds.full {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.ta-popup-demo {
+  margin-top: 6px;
+  font-size: 10.5px;
+  color: #b45309;
+  font-weight: 600;
+}
